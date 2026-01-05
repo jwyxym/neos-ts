@@ -255,7 +255,7 @@ export const Component: React.FC = () => {
             </Button>
           </Space>
           <div className={styles["mode-select"]}>
-            <Mode
+            {/* <Mode
               title={i18n("MCCompetitiveMatchmakingTitle")}
               desc={i18n("MCCompetitiveMatchmakingDesc")}
               icon={
@@ -290,7 +290,7 @@ export const Component: React.FC = () => {
               desc={i18n("MCSpectatorListDesc")}
               icon={watchLoading ? <LoadingOutlined /> : <PlayCircleFilled />}
               onClick={onMCWatch}
-            />
+            /> */}
             <Mode
               title={i18n("SinglePlayerModeTitle")}
               desc={i18n("SinglePlayerModeDesc")}

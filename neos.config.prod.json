@@ -2,6 +2,11 @@
   "version": 4962,
   "servers": [
     {
+      "name": "宵服",
+      "ip": "jwyxym.top",
+      "port": "50003"
+    },
+    {
       "name": "koishi",
       "ip": "koishi.momobako.com",
       "port": "7211"

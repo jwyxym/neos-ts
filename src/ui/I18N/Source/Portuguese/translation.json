@@ -161,6 +161,7 @@
   "MatchModal": {
     "PleaseEnterCustomRoomInformation": "Por favor, insira as informações da sala personalizada",
     "Server": "Servidor",
+    "XiaoServer": "宵服",
     "KoishiServer": "Servidor Koishi",
     "UltraPreemptiveServer": "Servidor Ultra Preemptivo",
     "PlayerNickname": "Apelido do Jogador",

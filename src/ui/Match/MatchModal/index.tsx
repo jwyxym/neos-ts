@@ -16,9 +16,10 @@ import styles from "./index.module.scss";
 const NeosConfig = useConfig();
 const serverConfig = NeosConfig.servers;
 
-const KOISHI_INDEX = 0;
-const PRERELEASE_INDEX = 3;
-const ENV_408 = 4;
+const XIAO_INDEX = 0;
+const KOISHI_INDEX = 1;
+const PRERELEASE_INDEX = 4;
+const ENV_408 = 5;
 
 const {
   defaults: { defaultPlayer, defaultPassword },
@@ -121,6 +122,10 @@ export const MatchModal: React.FC = ({}) => {
           title={i18n("Server")}
           value={serverId}
           options={[
+            {
+              value: XIAO_INDEX,
+              label: i18n("XiaoServer"),
+            },
             {
               value: KOISHI_INDEX,
               label: i18n("KoishiServer"),

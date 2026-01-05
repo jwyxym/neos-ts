@@ -164,6 +164,7 @@
   "MatchModal": {
     "PleaseEnterCustomRoomInformation": "Please enter custom room information",
     "Server": "Server",
+    "XiaoServer": "宵服",
     "KoishiServer": "Koishi Server",
     "UltraPreemptiveServer": "Ultra Preemptive Server",
     "408": "408 Environment",

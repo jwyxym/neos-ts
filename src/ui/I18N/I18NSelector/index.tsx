@@ -8,12 +8,12 @@ import { useI18N } from "../I18NContext";
 const languageOptions: { value: string; label: string; flag: FlagIconCode }[] =
   [
     { value: "cn", label: "简体中文", flag: "CN" as FlagIconCode },
-    { value: "en", label: "English", flag: "US" as FlagIconCode },
-    { value: "fr", label: "Français", flag: "FR" as FlagIconCode },
-    { value: "ja", label: "日本語", flag: "JP" as FlagIconCode },
-    { value: "br", label: "Português do Brasil", flag: "BR" as FlagIconCode },
-    { value: "pt", label: "Português", flag: "PT" as FlagIconCode },
-    { value: "es", label: "Castellano", flag: "ES" as FlagIconCode },
+    // { value: "en", label: "English", flag: "US" as FlagIconCode },
+    // { value: "fr", label: "Français", flag: "FR" as FlagIconCode },
+    // { value: "ja", label: "日本語", flag: "JP" as FlagIconCode },
+    // { value: "br", label: "Português do Brasil", flag: "BR" as FlagIconCode },
+    // { value: "pt", label: "Português", flag: "PT" as FlagIconCode },
+    // { value: "es", label: "Castellano", flag: "ES" as FlagIconCode },
   ];
 
 export const I18NSelector: React.FC = () => {

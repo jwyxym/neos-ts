@@ -162,6 +162,7 @@
   "MatchModal": {
     "PleaseEnterCustomRoomInformation": "カスタムルーム情報を入力してください",
     "Server": "サーバー",
+    "XiaoServer": "宵服",
     "KoishiServer": "コイシサーバー",
     "UltraPreemptiveServer": "超先行サーバー",
     "408": "408環境",
