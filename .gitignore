@@ -30,3 +30,4 @@ yarn-error.log*
 *.module.scss.d.ts
 
 *.yrp3d
+*.sh
