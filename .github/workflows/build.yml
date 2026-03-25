@@ -1,4 +1,4 @@
-name: build YGOPro3
+name: build Neos
 
 on:
   push:
