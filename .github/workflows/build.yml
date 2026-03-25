@@ -1,0 +1,94 @@
+name: build YGOPro3
+
+on:
+  push:
+    branches:
+      - '*'
+    
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        submodules: 'recursive'
+      
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+        cache: 'npm'
+        
+    - name: Install dependencies
+      run: npm ci
+
+    - name: Install wget and unzip
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y p7zip-full
+
+    - name: build
+      run: |
+        npm run build
+
+    - name: zip
+      run: |
+        cd dist
+        7z a -tzip -mx=9 ../neos.zip ./*
+
+    - name: Upload File
+      uses: actions/upload-artifact@v4
+      with:
+        name: YGOPro3-linux-${{ matrix.target }}.AppImage
+        retention-days: 7
+        path: ./build/YGOPro3.AppImage
+
+    - name: Delete old Release
+      run: |
+        TAG_NAME=release-latest
+        gh release delete "$TAG_NAME" --yes || true
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Delete old tag
+      run: |
+        git config --global user.name "GitHub Actions"
+        git config --global user.email "actions@github.com"
+        git fetch --tags
+        git tag -d release-latest || true
+        git push origin :refs/tags/release-latest || true
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Create tag
+      run: |
+        git config --global user.name "GitHub Actions"
+        git config --global user.email "actions@github.com"
+        git tag release-latest
+        git push origin release-latest
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Create Release
+      id: create_release
+      uses: actions/create-release@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        tag_name: release-latest
+        release_name: release-latest
+        draft: false
+        prerelease: false
+
+    - name: Upload
+      uses: actions/upload-release-asset@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        upload_url: ${{ steps.create_release.outputs.upload_url }}
+        asset_path: ./neos.zip
+        asset_name: neos.zip
+        asset_content_type: application/octet-stream
